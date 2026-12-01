@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coca-Cola – Launching a New Flavor · Project Planning</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Pacifico&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#050A1C;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .45s ease}
+#stage>section.on{opacity:1;visibility:visible}
+#stage aside{display:none}
+#count{position:fixed;left:16px;bottom:12px;font:600 14px Montserrat,Arial,sans-serif;color:#A7B0C4;opacity:.7}
+section { padding:128px 128px 160px; background:#0A1430; color:#F4EFE6; font-family:'Montserrat', Arial, sans-serif; }
+section.alt { background:#0A1430; }
+section.accent { background:linear-gradient(120deg, #F0434A 0%, #A3121A 100%); }
+section.coverbg { background:radial-gradient(circle at 82% 88%, #5A1222 0%, #0A1430 58%); }
+h1, h2, h3 { margin:0; }
+h1 { font-size:180px; font-weight:900; line-height:1; letter-spacing:-6px; color:#FFFFFF; }
+h2 { font-family:'Pacifico', cursive; font-size:72px; font-weight:400; line-height:1.2; color:#E8323A; margin-bottom:48px; }
+section.dense h2 { margin-bottom:32px; }
+h3 { font-size:32px; font-weight:700; line-height:1.2; color:#FFFFFF; }
+p { margin:0; }
+.nu { position:absolute; left:128px; top:56px; width:96px; height:48px; }
+.foot { position:absolute; right:128px; bottom:64px; width:400px; font-size:24px; font-weight:600; color:#F4EFE6; text-align:right; }
+.eyebrow { font-size:24px; font-weight:800; letter-spacing:5px; text-transform:uppercase; color:#F2A03D; margin-bottom:24px; }
+.accent .eyebrow { color:#FFFFFF; }
+.lead { font-size:32px; font-weight:700; line-height:1.4; color:#FFFFFF; }
+.note { font-size:24px; line-height:1.4; color:#A7B0C4; margin-top:28px; }
+.statement { font-size:72px; font-weight:800; line-height:1.15; color:#FFFFFF; }
+.script { font-family:'Pacifico', cursive; font-size:120px; line-height:1.25; color:#E8323A; }
+.cover-eyebrow { position:absolute; left:128px; top:340px; width:1000px; font-size:24px; font-weight:800; letter-spacing:5px; text-transform:uppercase; color:#F2A03D; }
+.cover-title { position:absolute; left:128px; top:400px; width:1400px; }
+.cover-script { position:absolute; left:136px; top:580px; width:1500px; }
+.cover-brand { position:absolute; left:128px; top:96px; width:480px; display:flex; flex-direction:row; align-items:center; gap:20px; }
+.cover-brand p { font-size:32px; font-weight:600; line-height:1.1; letter-spacing:2px; color:#FFFFFF; }
+.cover-shapes { position:absolute; left:1160px; top:150px; width:632px; height:365px; }
+.cover-strip { position:absolute; left:128px; top:840px; width:1664px; border-top:1px solid rgba(255,255,255,0.18); padding:28px 0 0; display:flex; flex-direction:row; justify-content:space-between; align-items:flex-end; gap:48px; }
+.cover-strip .names { font-size:32px; font-weight:700; color:#FFFFFF; }
+.cover-strip .sub { font-size:24px; color:#A7B0C4; margin-top:6px; }
+.cover-strip .code { font-size:24px; font-weight:700; color:#FFFFFF; text-align:right; }
+.cards { display:grid; grid-template-columns:1fr 1fr 1fr; gap:32px; }
+.cards.two { grid-template-columns:1fr 1fr; }
+.card { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.16); border-radius:24px; padding:36px; }
+.dense .card { padding:28px 32px; }
+.card .no { font-size:24px; font-weight:800; color:#F2A03D; margin-bottom:12px; }
+.card .txt { font-size:24px; line-height:1.4; color:#A7B0C4; margin-top:12px; }
+.card .act { font-size:24px; font-weight:700; line-height:1.3; margin-top:24px; }
+.card .task { font-size:24px; line-height:1.4; color:#A7B0C4; }
+.area { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.16); border-radius:24px; padding:28px 36px; margin-bottom:24px; }
+.area h3 { margin-bottom:16px; }
+.area .acts { display:grid; grid-template-columns:1fr 1fr 1fr; gap:32px; }
+.area .act { font-size:24px; font-weight:700; line-height:1.3; color:#F2A03D; margin-bottom:6px; }
+.area .task { font-size:24px; line-height:1.4; color:#F4EFE6; }
+.levels { display:flex; flex-direction:column; gap:20px; }
+.levels.slim { gap:16px; }
+.level { display:flex; align-items:center; gap:40px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.16); border-radius:24px; padding:32px 40px; }
+.slim .level { padding:20px 40px; }
+.level .tag { font-size:32px; font-weight:800; color:#F2A03D; width:180px; }
+.level .what { font-size:32px; font-weight:700; color:#FFFFFF; width:520px; }
+.level .desc { font-size:24px; line-height:1.4; color:#A7B0C4; flex:1; }
+.root { background:linear-gradient(120deg, #F0434A 0%, #A3121A 100%); border-radius:20px; padding:20px 48px; font-size:32px; font-weight:700; color:#FFFFFF; width:700px; margin:0 auto; text-align:center; }
+.stem { width:2px; height:28px; background:#5A6690; margin:0 auto; }
+.bus { height:2px; background:#5A6690; margin:0 128px; }
+.tree { display:grid; grid-template-columns:repeat(6, 1fr); gap:24px; }
+.col { display:flex; flex-direction:column; gap:14px; }
+.col .head { background:rgba(232,50,58,0.30); border:1px solid rgba(255,255,255,0.16); color:#FFFFFF; border-radius:16px; padding:16px; font-size:24px; font-weight:700; line-height:1.3; text-align:center; height:62px; display:flex; align-items:center; justify-content:center; }
+.col .leaf { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.16); border-radius:16px; padding:14px 12px; font-size:24px; line-height:1.3; color:#F4EFE6; text-align:center; height:62px; display:flex; align-items:center; justify-content:center; }
+.stats { display:grid; grid-template-columns:1fr 1fr 1fr; gap:32px; margin-top:16px; }
+.stat .big { font-size:120px; font-weight:900; line-height:1.1; color:#F2A03D; }
+.stat .label { font-size:32px; font-weight:700; color:#FFFFFF; margin-top:8px; }
+.stat .txt { font-size:24px; line-height:1.4; color:#A7B0C4; margin-top:12px; }
+.tbl { width:100%; border-collapse:collapse; font-size:24px; line-height:1.3; background:rgba(255,255,255,0.04); }
+.tbl th { text-align:left; color:#F2A03D; font-weight:700; padding:10px 14px; background:rgba(232,50,58,0.22); }
+.tbl td { padding:10px 14px; border-bottom:1px solid rgba(255,255,255,0.12); color:#F4EFE6; }
+.tbl .dim { color:#A7B0C4; }
+.tbl .strong { font-weight:700; color:#FFFFFF; }
+.split { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+.chain { display:grid; grid-template-columns:1fr 60px 1fr 60px 1fr; gap:0 12px; row-gap:24px; align-items:center; }
+.chain .step { background:linear-gradient(120deg, #F0434A 0%, #A3121A 100%); border-radius:20px; padding:18px 12px; text-align:center; }
+.chain .step .nm { font-size:32px; font-weight:700; color:#FFFFFF; }
+.chain .step .dur { font-size:24px; color:#FFFFFF; margin-top:4px; }
+.chain .arw { font-size:44px; text-align:center; color:#A7B0C4; }
+.total { display:flex; align-items:center; gap:40px; margin-top:36px; }
+.total .big { font-size:72px; font-weight:900; color:#F2A03D; }
+.total .txt { font-size:24px; line-height:1.4; color:#A7B0C4; flex:1; }
+.mxwrap { display:flex; gap:64px; align-items:flex-start; }
+.mx { display:grid; grid-template-columns:60px repeat(5, 150px); grid-auto-rows:76px; gap:8px; }
+.mx div { display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:700; border-radius:12px; color:#FFFFFF; }
+.mx .l { background:rgba(255,255,255,0.06); }
+.mx .m { background:#8A5510; }
+.mx .h { background:#B3202A; }
+.mx .ax { color:#A7B0C4; font-weight:400; }
+.axis { font-size:24px; color:#A7B0C4; margin:0 0 12px 68px; }
+.legend { flex:1; }
+.legend .row { display:flex; align-items:center; gap:20px; margin-bottom:16px; font-size:24px; color:#F4EFE6; }
+.legend .sw { width:44px; height:44px; border-radius:12px; }
+.legend .txt { font-size:24px; line-height:1.4; color:#A7B0C4; margin-top:28px; }
+
+</style></head><body>
+<div id="stage"><section id="cover" class="coverbg" data-transition="fade">
+<svg class="cover-shapes" aria-label="NEWTON shapes" width="900" height="520" viewBox="0 0 900 520"><defs><linearGradient id="gn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FA6E0"/><stop offset="0.55" stop-color="#F2A03D"/><stop offset="1" stop-color="#F07A2B"/></linearGradient><linearGradient id="gu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2A03D"/><stop offset="1" stop-color="#E5352B"/></linearGradient></defs><polygon points="0,0 420,0 420,420" fill="url(#gn)"/><polygon points="0,180 0,420 240,420" fill="url(#gn)"/><path d="M480 0 H900 V210 A210 210 0 0 1 480 210 Z" fill="url(#gu)"/></svg>
+<div class="cover-brand"><svg aria-label="NU" width="110" height="56" viewBox="0 0 110 56" style="width:110px;height:56px"><polygon points="0,0 50,0 50,56" fill="#FFFFFF"/><polygon points="0,26 0,56 28,56" fill="#FFFFFF"/><path d="M58 0 H110 V28 A26 26 0 0 1 58 28 Z" fill="#FFFFFF"/></svg><p>NEWTON<br>UNIVERSITY</p></div>
+<p class="cover-eyebrow">The Coca-Cola Company · Project planning</p>
+<h1 class="cover-title">Coca-Cola</h1>
+<p class="script cover-script">launching a new flavor</p>
+<div class="cover-strip"><div><p class="names">Nikol Valentová · Mathias Matuška · Terezie Knechtlová</p><p class="sub">Project Management · Final project · New flavor for the European market · December 2026</p></div><p class="code">NU:BE_PH_PRM 2026</p></div>
+<aside>NIKOL: Good evening. We are Nikol Valentová, Mathias Matuška and Terezie Knechtlová, and our group has chosen The Coca-Cola Company. Our project is the launch of a new Coca-Cola flavor in the European market. In the next twenty minutes we will show you how we planned this project: where it comes from, what could go wrong, how we broke the work down, and how long it will take.</aside>
+</section>
+<section id="agenda" class="alt dense" data-transition="fade">
+<svg class="nu" aria-label="NU" width="96" height="48" viewBox="0 0 110 56"><polygon points="0,0 50,0 50,56" fill="#C9D0DE"/><polygon points="0,26 0,56 28,56" fill="#C9D0DE"/><path d="M58 0 H110 V28 A26 26 0 0 1 58 28 Z" fill="#C9D0DE"/></svg>
+<p class="eyebrow">Agenda</p>
+<h2>What we will cover</h2>
+<div class="levels slim">
+<div class="level"><p class="tag">1</p><p class="what">Project introduction</p><p class="desc">Background, objective and SMART goals from our PID</p></div>
+<div class="level"><p class="tag">2</p><p class="what">Risks</p><p class="desc">Main risks, their scores and the risk matrix</p></div>
+<div class="level"><p class="tag">3</p><p class="what">WBS</p><p class="desc">The logic of the structure and all three levels</p></div>
+<div class="level"><p class="tag">4</p><p class="what">Critical path</p><p class="desc">Activities, dependencies and the longest path</p></div>
+<div class="level"><p class="tag">5</p><p class="what">Gantt chart</p><p class="desc">The schedule with dependencies and milestones</p></div>
+</div>
+<p class="foot">www.newton.university</p>
+<aside>NIKOL: The presentation has five parts. I will start with the project introduction, which is based on our Project Initiation Document. Terezie will then explain the risks and the risk matrix. Mathias will present the Work Breakdown Structure and explain its logic. After that Terezie will show the critical path and the Gantt chart with dependencies and milestones, and I will close with a short summary.</aside>
+</section>
+<section id="background" data-transition="fade">
+<svg class="nu" aria-label="NU" width="96" height="48" viewBox="0 0 110 56"><polygon points="0,0 50,0 50,56" fill="#C9D0DE"/><polygon points="0,26 0,56 28,56" fill="#C9D0DE"/><path d="M58 0 H110 V28 A26 26 0 0 1 58 28 Z" fill="#C9D0DE"/></svg>
+<p class="eyebrow">Project introduction · Why</p>
+<h2>Background and business case</h2>
+<div class="cards">
+<div class="card"><p class="no">The company</p><h3>The Coca-Cola Company</h3><p class="txt">A global beverage company with a wide portfolio of sparkling drinks, sold across Europe.</p></div>
+<div class="card"><p class="no">The opportunity</p><h3>Consumers want variety</h3><p class="txt">New flavors bring attention to the brand, attract younger consumers and help to keep shelf space in stores.</p></div>
+<div class="card"><p class="no">The project</p><h3>One new flavor for Europe</h3><p class="txt">We develop, produce, promote and launch one new flavor, then evaluate the first results.</p></div>
+</div>
+<p class="foot">www.newton.university</p>
+<aside>NIKOL: Let me start with the background. The Coca-Cola Company is a global beverage company and its drinks are sold all over Europe. The business case for our project is simple. Consumers like variety and they want to try new tastes. A new flavor brings attention to the brand, it can attract younger consumers, and it helps the company to keep its space on the shelves against competitors. So our project is to develop one new flavor, produce it, promote it, bring it to stores in Europe and then evaluate how it performs in the first days after launch.</aside>
+</section>
+<section id="objective" class="accent" data-transition="fade">
+<svg class="nu" aria-label="NU" width="96" height="48" viewBox="0 0 110 56"><polygon points="0,0 50,0 50,56" fill="#C9D0DE"/><polygon points="0,26 0,56 28,56" fill="#C9D0DE"/><path d="M58 0 H110 V28 A26 26 0 0 1 58 28 Z" fill="#C9D0DE"/></svg>
+<p class="eyebrow">Project objective</p>
+<p class="statement">Develop and launch a new Coca-Cola flavor in the European market.</p>
+<p class="foot">www.newton.university</p>
+<aside>NIKOL: This is our overall project objective: to develop and launch a new Coca-Cola flavor in the European market. Everything else in this presentation exists to deliver this one objective. In the Work Breakdown Structure it is Level 0, the top of the whole structure. To make the objective concrete, we translated it into four SMART goals.</aside>
+</section>
+<section id="goals" class="dense" data-transition="fade">
+<svg class="nu" aria-label="NU" width="96" height="48" viewBox="0 0 110 56"><polygon points="0,0 50,0 50,56" fill="#C9D0DE"/><polygon points="0,26 0,56 28,56" fill="#C9D0DE"/><path d="M58 0 H110 V28 A26 26 0 0 1 58 28 Z" fill="#C9D0DE"/></svg>
+<p class="eyebrow">Project introduction · SMART goals</p>
+<h2>Four goals we can measure</h2>
+<div class="cards two">
+<div class="card"><p class="no">Goal 1 · Time</p><h3>Launch within 79 working days</h3><p class="txt">The new flavor is on the market in the selected European countries 79 working days after project start.</p></div>
+<div class="card"><p class="no">Goal 2 · Product</p><h3>Taste score of at least 4 out of 5</h3><p class="txt">At least 200 consumers test the flavor before the final flavor is approved.</p></div>
+<div class="card"><p class="no">Goal 3 · Sales channels</p><h3>At least 3 retail partners</h3><p class="txt">Contracts with at least three major retailers are signed before launch day.</p></div>
+<div class="card"><p class="no">Goal 4 · Evaluation</p><h3>At least 500 customer reviews</h3><p class="txt">Reviews are collected and sales are compared with targets in the first 10 working days after launch.</p></div>
+</div>
+<p class="foot">www.newton.university</p>
+<aside>NIKOL: These are our SMART goals. Each one is specific, measurable, achievable, relevant and time-bound. The first goal is about time: the flavor must be on the market 79 working days after the project starts. The second is about the product: at least 200 consumers test the flavor, and the average score must be at least 4 out of 5 before we approve it. The third is about sales channels: we want contracts with at least three major retailers before launch day. The fourth is about evaluation: in the first ten working days after launch we collect at least 500 customer reviews and compare sales with our targets. Every goal has a number and a deadline, so at the end we can clearly say if the project was successful.</aside>
+</section>
+<section id="organization" class="alt dense" data-transition="fade">
+<svg class="nu" aria-label="NU" width="96" height="48" viewBox="0 0 110 56"><polygon points="0,0 50,0 50,56" fill="#C9D0DE"/><polygon points="0,26 0,56 28,56" fill="#C9D0DE"/><path d="M58 0 H110 V28 A26 26 0 0 1 58 28 Z" fill="#C9D0DE"/></svg>
+<p class="eyebrow">Project introduction · How, when, who</p>
+<h2>Deliverables, timeline, organization</h2>
+<div class="cards">
+<div class="card"><p class="no">How</p><h3>Key deliverables</h3>
+<p class="txt">Market research report</p>
+<p class="task">Approved flavor and packaging</p>
+<p class="task">First batch that passes quality control</p>
+<p class="task">Marketing campaign</p>
+<p class="task">Product in stores</p>
+<p class="task">Launch event and evaluation report</p></div>
+<div class="card"><p class="no">When</p><h3>Initial timeline</h3>
+<p class="txt">Research: days 1–10</p>
+<p class="task">Development: days 11–43</p>
+<p class="task">Production: days 44–60</p>
+<p class="task">Distribution: days 61–67</p>
+<p class="task">Launch: days 68–69</p>
+<p class="task">Evaluation: days 70–79</p></div>
+<div class="card"><p class="no">Who</p><h3>Initial organization</h3>
+<p class="txt">Project sponsor: European management</p>
+<p class="task">Project manager</p>
+<p class="task">Research team</p>
+<p class="task">Product development team</p>
+<p class="task">Production and quality team</p>
+<p class="task">Marketing, sales and distribution</p></div>
+</div>
+<p class="foot">www.newton.university</p>
+<aside>NIKOL: The PID also answers three more questions: how, when and who. How: these are the key deliverables, from the market research report, through the approved flavor and packaging and the first production batch, to the marketing campaign, the product in stores, the launch event and the final evaluation report. When: the project takes 79 working days in six phases. Research takes the first ten days, development runs until day 43, production until day 60, then distribution, a two-day launch and ten days of evaluation. Who: the sponsor is the European management of the company. A project manager leads five teams: research, product development, production and quality, marketing, and sales with distribution. Now Terezie will continue with the risks.</aside>
+</section>
+<section id="risks" class="dense" data-transition="fade">
+<svg class="nu" aria-label="NU" width="96" height="48" viewBox="0 0 110 56"><polygon points="0,0 50,0 50,56" fill="#C9D0DE"/><polygon points="0,26 0,56 28,56" fill="#C9D0DE"/><path d="M58 0 H110 V28 A26 26 0 0 1 58 28 Z" fill="#C9D0DE"/></svg>
+<p class="eyebrow">Risks · Likelihood × impact, each from 1 to 5</p>
+<h2>Seven main risks</h2>
+<table class="tbl">
+<tr><th>ID</th><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Score</th><th>Our response</th></tr>
+<tr><td class="strong">R1</td><td>Consumers reject the new flavor</td><td>3</td><td>5</td><td class="strong">15 · High</td><td class="dim">Taste tests and focus groups before approval</td></tr>
+<tr><td class="strong">R2</td><td>Ingredient supply is delayed</td><td>3</td><td>4</td><td class="strong">12 · High</td><td class="dim">Backup suppliers and early ordering</td></tr>
+<tr><td class="strong">R3</td><td>Product fails EU food or label rules</td><td>2</td><td>5</td><td class="strong">10 · Medium</td><td class="dim">Legal review before packaging approval</td></tr>
+<tr><td class="strong">R4</td><td>Production or quality problems</td><td>2</td><td>4</td><td class="strong">8 · Medium</td><td class="dim">Trial batches and quality checks</td></tr>
+<tr><td class="strong">R5</td><td>Competitor launches a similar drink</td><td>3</td><td>3</td><td class="strong">9 · Medium</td><td class="dim">Monitor the market, keep the launch date</td></tr>
+<tr><td class="strong">R6</td><td>Marketing budget is exceeded</td><td>3</td><td>3</td><td class="strong">9 · Medium</td><td class="dim">Fixed budget with KPIs, weekly control</td></tr>
+<tr><td class="strong">R7</td><td>Retailers refuse to list the product</td><td>2</td><td>4</td><td class="strong">8 · Medium</td><td class="dim">Early contracts and in-store promotions</td></tr>
+</table>
+<p class="foot">www.newton.university</p>
+<aside>TEREZIE: Thank you. Every project has risks, and we identified seven main ones. For each risk we estimated the likelihood and the impact on a scale from 1 to 5 and multiplied them to get a score. These scores are our own group judgement. The biggest risk is R1: consumers do not like the new flavor. The impact would be the maximum, because the whole project depends on the product, so we reduce it with taste tests and focus groups before the flavor is approved. The second high risk is R2, a delay in ingredient supply, which we reduce with backup suppliers and early ordering. The other five risks are medium: legal and labelling rules in the EU, production or quality problems, a competitor with a similar drink, the marketing budget, and retailers who refuse to list the product. For each of them we have a response in the last column.</aside>
+</section>
+<section id="matrix" class="alt dense" data-transition="fade">
+<svg class="nu" aria-label="NU" width="96" height="48" viewBox="0 0 110 56"><polygon points="0,0 50,0 50,56" fill="#C9D0DE"/><polygon points="0,26 0,56 28,56" fill="#C9D0DE"/><path d="M58 0 H110 V28 A26 26 0 0 1 58 28 Z" fill="#C9D0DE"/></svg>
+<p class="eyebrow">Risks · Risk matrix</p>
+<h2>Where each risk sits</h2>
+<div class="mxwrap">
+<div>
+<p class="axis">Likelihood (rows) × impact (columns)</p>
+<div class="mx">
+<div class="ax">5</div><div class="l">5</div><div class="m">10</div><div class="h">15</div><div class="h">20</div><div class="h">25</div>
+<div class="ax">4</div><div class="l">4</div><div class="m">8</div><div class="h">12</div><div class="h">16</div><div class="h">20</div>
+<div class="ax">3</div><div class="l">3</div><div class="l">6</div><div class="m">9 · R5 R6</div><div class="h">12 · R2</div><div class="h">15 · R1</div>
+<div class="ax">2</div><div class="l">2</div><div class="l">4</div><div class="l">6</div><div class="m">8 · R4 R7</div><div class="m">10 · R3</div>
+<div class="ax">1</div><div class="l">1</div><div class="l">2</div><div class="l">3</div><div class="l">4</div><div class="l">5</div>
+<div class="ax"></div><div class="ax">1</div><div class="ax">2</div><div class="ax">3</div><div class="ax">4</div><div class="ax">5</div>
+</div>
+</div>
+<div class="legend">
+<div class="row"><div class="sw" style="background:#B3202A"></div><p>High, score 12–25: act now</p></div>
+<div class="row"><div class="sw" style="background:#8A5510"></div><p>Medium, score 8–10: plan a response</p></div>
+<div class="row"><div class="sw" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.16)"></div><p>Low, score 1–6: monitor</p></div>
+<p class="txt">Two risks are high: R1, consumers reject the flavor, and R2, ingredient supply is delayed. Five risks are medium. No risk is in the low zone, so every risk has an owner and a response.</p>
+</div>
+</div>
+<p class="foot">www.newton.university</p>
+<aside>TEREZIE: This is the same information in a risk matrix. The rows show the likelihood and the columns show the impact. The number in each cell is the score. The red zone is high risk, with a score of 12 or more, where we must act now. The orange zone is medium, where we plan a response. The grey zone is low, where we only monitor. You can see R1 and R2 in the high zone on the right side of the middle row. The five other risks are in the medium zone. No risk is in the low zone, which means that every risk on our list has an owner and a planned response. Now Mathias will explain how we divided the work.</aside>
+</section>
+<section id="levels" class="dense" data-transition="fade">
+<svg class="nu" aria-label="NU" width="96" height="48" viewBox="0 0 110 56"><polygon points="0,0 50,0 50,56" fill="#C9D0DE"/><polygon points="0,26 0,56 28,56" fill="#C9D0DE"/><path d="M58 0 H110 V28 A26 26 0 0 1 58 28 Z" fill="#C9D0DE"/></svg>
+<p class="eyebrow">WBS · The logic</p>
+<h2>Three levels below the project</h2>
+<div class="levels slim">
+<div class="level"><p class="tag">Level 0</p><p class="what">Overall project</p><p class="desc">New Coca-Cola Product Launch</p></div>
+<div class="level"><p class="tag">Level 1</p><p class="what">6 main areas</p><p class="desc">They follow the life of the product, from research to evaluation</p></div>
+<div class="level"><p class="tag">Level 2</p><p class="what">18 activities</p><p class="desc">Three activities within each area, coded 1.1 to 6.3</p></div>
+<div class="level"><p class="tag">Level 3</p><p class="what">54 specific tasks</p><p class="desc">Three tasks for each activity, coded 1.1.1 to 6.3.3</p></div>
+</div>
+<p class="note">Each level adds detail, and together the lower levels cover all the work of the level above. The code shows where a task belongs: 4.2.1 is the first task of activity 4.2 in area 4.</p>
+<p class="foot">www.newton.university</p>
+<aside>MATHIAS: Thank you. The Work Breakdown Structure divides the whole project into smaller parts that we can plan and control. The logic is this. Level 0 is the project itself. On Level 1 we have six main areas. We ordered them by the life of the product: first we research the market, then we develop the product, produce it, promote it, distribute it, and finally launch and evaluate it. On Level 2 each area is divided into three activities, so we have eighteen activities. On Level 3 each activity has three specific tasks, which gives us fifty-four tasks. Each level adds more detail, and the lower levels together cover all the work of the level above, so nothing is missing and nothing is counted twice. Every item has a code. For example 4.2.1 is the first task of activity 4.2, which belongs to area 4.</aside>
+</section>
+<section id="areas" class="alt" data-transition="fade">
+<svg class="nu" aria-label="NU" width="96" height="48" viewBox="0 0 110 56"><polygon points="0,0 50,0 50,56" fill="#C9D0DE"/><polygon points="0,26 0,56 28,56" fill="#C9D0DE"/><path d="M58 0 H110 V28 A26 26 0 0 1 58 28 Z" fill="#C9D0DE"/></svg>
+<p class="eyebrow">WBS · Level 1</p>
+<h2>Six main areas</h2>
+<div class="cards">
+<div class="card"><p class="no">1</p><h3>Market Research</h3><p class="txt">Customers, competitors and the target market.</p></div>
+<div class="card"><p class="no">2</p><h3>Product Development</h3><p class="txt">Flavor, testing and packaging.</p></div>
+<div class="card"><p class="no">3</p><h3>Production</h3><p class="txt">Raw materials, manufacturing and quality.</p></div>
+<div class="card"><p class="no">4</p><h3>Marketing &amp; Advertising</h3><p class="txt">Strategy, social media and advertising.</p></div>
+<div class="card"><p class="no">5</p><h3>Distribution &amp; Sales</h3><p class="txt">Logistics, retail partners and delivery.</p></div>
+<div class="card"><p class="no">6</p><h3>Launch &amp; Evaluation</h3><p class="txt">Launch event, sales and feedback.</p></div>
+</div>
+<p class="foot">www.newton.university</p>
+<aside>MATHIAS: These are the six main areas: Market Research, Product Development, Production, Marketing and Advertising, Distribution and Sales, and Launch and Evaluation. The first three areas create the product. The last three bring it to the customer. Each area has a different team behind it, so the structure also shows who is responsible for which part of the work.</aside>
+</section>
+<section id="wbs" data-transition="fade">
+<svg class="nu" aria-label="NU" width="96" height="48" viewBox="0 0 110 56"><polygon points="0,0 50,0 50,56" fill="#C9D0DE"/><polygon points="0,26 0,56 28,56" fill="#C9D0DE"/><path d="M58 0 H110 V28 A26 26 0 0 1 58 28 Z" fill="#C9D0DE"/></svg>
+<p class="eyebrow">WBS · Diagram, levels 0 to 2</p>
+<h2>The whole project at a glance</h2>
+<div class="root">New Coca-Cola Product Launch</div>
+<div class="stem"></div>
+<div class="bus"></div>
+<div class="tree">
+<div class="col"><div class="stem"></div><div class="head">1. Market Research</div><div class="leaf">1.1 Customer research</div><div class="leaf">1.2 Competitor analysis</div><div class="leaf">1.3 Target market</div></div>
+<div class="col"><div class="stem"></div><div class="head">2. Product Development</div><div class="leaf">2.1 Flavor development</div><div class="leaf">2.2 Product testing</div><div class="leaf">2.3 Packaging design</div></div>
+<div class="col"><div class="stem"></div><div class="head">3. Production</div><div class="leaf">3.1 Raw materials</div><div class="leaf">3.2 Manufacturing</div><div class="leaf">3.3 Quality control</div></div>
+<div class="col"><div class="stem"></div><div class="head">4. Marketing</div><div class="leaf">4.1 Marketing strategy</div><div class="leaf">4.2 Social media</div><div class="leaf">4.3 Advertising</div></div>
+<div class="col"><div class="stem"></div><div class="head">5. Distribution &amp; Sales</div><div class="leaf">5.1 Distribution planning</div><div class="leaf">5.2 Retail partnerships</div><div class="leaf">5.3 Product delivery</div></div>
+<div class="col"><div class="stem"></div><div class="head">6. Launch &amp; Evaluation</div><div class="leaf">6.1 Product launch</div><div class="leaf">6.2 Sales monitoring</div><div class="leaf">6.3 Customer feedback</div></div>
+</div>
+<p class="foot">www.newton.university</p>
+<aside>MATHIAS: Here is the diagram. At the top is the project, below it the six areas, and under each area its three activities. You read it from left to right, in the order of the work. For example, under Product Development we have flavor development, product testing and packaging design. The diagram shows the first three levels. The third level with the specific tasks would not fit on one slide, so we show it on the next three slides, two areas at a time.</aside>
+</section>
+<section id="detail-1" class="alt dense" data-transition="fade">
+<svg class="nu" aria-label="NU" width="96" height="48" viewBox="0 0 110 56"><polygon points="0,0 50,0 50,56" fill="#C9D0DE"/><polygon points="0,26 0,56 28,56" fill="#C9D0DE"/><path d="M58 0 H110 V28 A26 26 0 0 1 58 28 Z" fill="#C9D0DE"/></svg>
+<p class="eyebrow">WBS · Level 3 · Areas 1 and 2</p>
+<h2>Research and development</h2>
+<div class="area"><h3>1. Market Research</h3><div class="acts">
+<div><p class="act">1.1 Customer research</p><p class="task">Conduct surveys and focus groups</p><p class="task">Identify customer preferences</p><p class="task">Analyze results</p></div>
+<div><p class="act">1.2 Competitor analysis</p><p class="task">Identify competing beverages</p><p class="task">Analyze prices and positioning</p><p class="task">Summarize key insights</p></div>
+<div><p class="act">1.3 Target market</p><p class="task">Define target audience</p><p class="task">Analyze market size</p><p class="task">Identify key markets in Europe</p></div>
+</div></div>
+<div class="area"><h3>2. Product Development</h3><div class="acts">
+<div><p class="act">2.1 Flavor development</p><p class="task">Create new flavor ideas</p><p class="task">Develop prototypes</p><p class="task">Select final flavor</p></div>
+<div><p class="act">2.2 Product testing</p><p class="task">Organize taste tests</p><p class="task">Collect consumer feedback</p><p class="task">Refine the product</p></div>
+<div><p class="act">2.3 Packaging design</p><p class="task">Design bottle and can concepts</p><p class="task">Create label design</p><p class="task">Test packaging with consumers</p></div>
+</div></div>
+<p class="foot">www.newton.university</p>
+<aside>MATHIAS: In Market Research we first ask customers with surveys and focus groups and analyze the results. Then we look at competing beverages, their prices and their position on the market. Finally we define the target audience, the market size and the key European markets. In Product Development we create flavor ideas, develop prototypes and select the final flavor. We test it with consumers and refine the product based on their feedback. In parallel we design the bottle, the can and the label, and we also test the packaging with consumers.</aside>
+</section>
+<section id="detail-2" class="alt dense" data-transition="fade">
+<svg class="nu" aria-label="NU" width="96" height="48" viewBox="0 0 110 56"><polygon points="0,0 50,0 50,56" fill="#C9D0DE"/><polygon points="0,26 0,56 28,56" fill="#C9D0DE"/><path d="M58 0 H110 V28 A26 26 0 0 1 58 28 Z" fill="#C9D0DE"/></svg>
+<p class="eyebrow">WBS · Level 3 · Areas 3 and 4</p>
+<h2>Production and marketing</h2>
+<div class="area"><h3>3. Production</h3><div class="acts">
+<div><p class="act">3.1 Raw materials</p><p class="task">Select suppliers</p><p class="task">Purchase ingredients</p><p class="task">Ensure sustainable sourcing</p></div>
+<div><p class="act">3.2 Manufacturing</p><p class="task">Prepare production lines</p><p class="task">Produce initial batches</p><p class="task">Optimize production process</p></div>
+<div><p class="act">3.3 Quality control</p><p class="task">Test product quality</p><p class="task">Ensure food safety standards</p><p class="task">Approve final product for launch</p></div>
+</div></div>
+<div class="area"><h3>4. Marketing &amp; Advertising</h3><div class="acts">
+<div><p class="act">4.1 Marketing strategy</p><p class="task">Define campaign objectives</p><p class="task">Develop creative concept</p><p class="task">Set budget and KPIs</p></div>
+<div><p class="act">4.2 Social media</p><p class="task">Create Instagram and TikTok content</p><p class="task">Plan influencer collaborations</p><p class="task">Schedule and publish posts</p></div>
+<div><p class="act">4.3 Advertising</p><p class="task">Produce TV and online ads</p><p class="task">Collaborate with influencers</p><p class="task">Launch promotional campaigns</p></div>
+</div></div>
+<p class="foot">www.newton.university</p>
+<aside>MATHIAS: In Production we select suppliers, purchase the ingredients and make sure the sourcing is sustainable. Then we prepare the production lines, produce the first batches and optimize the process. Quality control tests the product, checks the food safety standards and gives the final approval for the market launch. This approval is one of our milestones. In Marketing and Advertising we define the campaign objectives, the creative concept, the budget and the KPIs. Then we prepare content for Instagram and TikTok, plan the work with influencers, and produce TV and online advertisements.</aside>
+</section>
+<section id="detail-3" class="alt dense" data-transition="fade">
+<svg class="nu" aria-label="NU" width="96" height="48" viewBox="0 0 110 56"><polygon points="0,0 50,0 50,56" fill="#C9D0DE"/><polygon points="0,26 0,56 28,56" fill="#C9D0DE"/><path d="M58 0 H110 V28 A26 26 0 0 1 58 28 Z" fill="#C9D0DE"/></svg>
+<p class="eyebrow">WBS · Level 3 · Areas 5 and 6</p>
+<h2>Distribution and launch</h2>
+<div class="area"><h3>5. Distribution &amp; Sales</h3><div class="acts">
+<div><p class="act">5.1 Distribution planning</p><p class="task">Select logistics partners</p><p class="task">Plan distribution network</p><p class="task">Define delivery schedule</p></div>
+<div><p class="act">5.2 Retail partnerships</p><p class="task">Identify key retailers</p><p class="task">Negotiate contracts</p><p class="task">Prepare in-store promotions</p></div>
+<div><p class="act">5.3 Product delivery</p><p class="task">Deliver to distribution centers</p><p class="task">Ensure on-time delivery to stores</p><p class="task">Monitor stock levels</p></div>
+</div></div>
+<div class="area"><h3>6. Launch &amp; Evaluation</h3><div class="acts">
+<div><p class="act">6.1 Product launch</p><p class="task">Organize launch event</p><p class="task">Coordinate PR activities</p><p class="task">Release product on the market</p></div>
+<div><p class="act">6.2 Sales monitoring</p><p class="task">Track initial sales data</p><p class="task">Compare performance with targets</p><p class="task">Identify areas for improvement</p></div>
+<div><p class="act">6.3 Customer feedback</p><p class="task">Collect customer reviews</p><p class="task">Analyze feedback</p><p class="task">Adjust strategy for future growth</p></div>
+</div></div>
+<p class="foot">www.newton.university</p>
+<aside>MATHIAS: In Distribution and Sales we choose logistics partners, plan the distribution network and the delivery schedule. We identify the key retailers, negotiate contracts and prepare in-store promotions. Then the products go to distribution centers and to stores, and we monitor stock levels. In the last area, Launch and Evaluation, we organize the launch event, coordinate PR and release the product on the market. After that we track the first sales data, compare it with our targets, collect customer reviews and adjust the strategy for the future. That is the complete WBS. Terezie will now show how these activities follow each other in time.</aside>
+</section>
+<section id="activities" class="dense" data-transition="fade">
+<svg class="nu" aria-label="NU" width="96" height="48" viewBox="0 0 110 56"><polygon points="0,0 50,0 50,56" fill="#C9D0DE"/><polygon points="0,26 0,56 28,56" fill="#C9D0DE"/><path d="M58 0 H110 V28 A26 26 0 0 1 58 28 Z" fill="#C9D0DE"/></svg>
+<p class="eyebrow">Critical path · Activities and dependencies</p>
+<h2>Fourteen scheduled activities</h2>
+<div class="split">
+<table class="tbl">
+<tr><th>ID</th><th>Activity</th><th>Days</th><th>After</th></tr>
+<tr><td class="strong">A</td><td>Market research</td><td>10</td><td class="dim">Start</td></tr>
+<tr><td class="strong">B</td><td>Competitor analysis</td><td>7</td><td class="dim">Start</td></tr>
+<tr><td class="strong">C</td><td>Flavor development</td><td>15</td><td class="dim">A, B</td></tr>
+<tr><td class="strong">D</td><td>Product testing</td><td>10</td><td class="dim">C</td></tr>
+<tr><td class="strong">E</td><td>Packaging design</td><td>8</td><td class="dim">D</td></tr>
+<tr><td class="strong">F</td><td>Raw materials</td><td>6</td><td class="dim">D</td></tr>
+<tr><td class="strong">G</td><td>Manufacturing</td><td>12</td><td class="dim">E, F</td></tr>
+</table>
+<table class="tbl">
+<tr><th>ID</th><th>Activity</th><th>Days</th><th>After</th></tr>
+<tr><td class="strong">H</td><td>Quality control</td><td>5</td><td class="dim">G</td></tr>
+<tr><td class="strong">I</td><td>Marketing strategy</td><td>8</td><td class="dim">D</td></tr>
+<tr><td class="strong">J</td><td>Social media and advertising</td><td>15</td><td class="dim">I</td></tr>
+<tr><td class="strong">K</td><td>Retail partnerships</td><td>10</td><td class="dim">D</td></tr>
+<tr><td class="strong">L</td><td>Distribution</td><td>7</td><td class="dim">H, K</td></tr>
+<tr><td class="strong">M</td><td>Product launch</td><td>2</td><td class="dim">L, J</td></tr>
+<tr><td class="strong">N</td><td>Sales evaluation</td><td>10</td><td class="dim">M</td></tr>
+</table>
+</div>
+<p class="foot">www.newton.university</p>
+<aside>TEREZIE: For the schedule we grouped the WBS into fourteen activities, from A to N. For each activity we estimated the duration in working days and we defined which activities must be finished before it can start. For example, flavor development, activity C, can start only after market research and competitor analysis. After product testing, activity D, four things can start at the same time: packaging design, raw materials, the marketing strategy and retail partnerships. Manufacturing needs both the packaging and the raw materials. Distribution needs the product approved by quality control and the contracts with retailers. And the launch needs both the product in stores and the campaign ready.</aside>
+</section>
+<section id="critical" class="alt dense" data-transition="fade">
+<svg class="nu" aria-label="NU" width="96" height="48" viewBox="0 0 110 56"><polygon points="0,0 50,0 50,56" fill="#C9D0DE"/><polygon points="0,26 0,56 28,56" fill="#C9D0DE"/><path d="M58 0 H110 V28 A26 26 0 0 1 58 28 Z" fill="#C9D0DE"/></svg>
+<p class="eyebrow">Critical path</p>
+<h2>The longest path through the project</h2>
+<div class="chain">
+<div class="step"><p class="nm">A · Market research</p><p class="dur">10 working days</p></div><p class="arw">→</p>
+<div class="step"><p class="nm">C · Flavor development</p><p class="dur">15 working days</p></div><p class="arw">→</p>
+<div class="step"><p class="nm">D · Product testing</p><p class="dur">10 working days</p></div>
+<div class="step"><p class="nm">E · Packaging design</p><p class="dur">8 working days</p></div><p class="arw">→</p>
+<div class="step"><p class="nm">G · Manufacturing</p><p class="dur">12 working days</p></div><p class="arw">→</p>
+<div class="step"><p class="nm">H · Quality control</p><p class="dur">5 working days</p></div>
+<div class="step"><p class="nm">L · Distribution</p><p class="dur">7 working days</p></div><p class="arw">→</p>
+<div class="step"><p class="nm">M · Product launch</p><p class="dur">2 working days</p></div><p class="arw">→</p>
+<div class="step"><p class="nm">N · Sales evaluation</p><p class="dur">10 working days</p></div>
+</div>
+<div class="total"><p class="big">79 working days</p><p class="txt">A delay in any of these nine activities delays the whole project. The other five have float: B 3 days, F 2 days, I and J 9 days, K 15 days.</p></div>
+<p class="foot">www.newton.university</p>
+<aside>TEREZIE: The critical path is the longest path through the project, and it decides the total duration. Our critical path has nine activities: market research, flavor development, product testing, packaging design, manufacturing, quality control, distribution, product launch and sales evaluation. Ten plus fifteen plus ten plus eight plus twelve plus five plus seven plus two plus ten is 79 working days, which is about sixteen weeks. These activities have no float, so if one of them is one day late, the whole project is one day late. The other five activities have some float. Competitor analysis can be three days late, raw materials two days, the marketing activities nine days and retail partnerships fifteen days without any effect on the launch date. For a project manager this means: watch the critical activities most carefully.</aside>
+</section>
+<section id="gantt" class="dense" data-transition="fade">
+<svg class="nu" aria-label="NU" width="96" height="48" viewBox="0 0 110 56"><polygon points="0,0 50,0 50,56" fill="#C9D0DE"/><polygon points="0,26 0,56 28,56" fill="#C9D0DE"/><path d="M58 0 H110 V28 A26 26 0 0 1 58 28 Z" fill="#C9D0DE"/></svg>
+<h2>Gantt chart: 16 weeks</h2>
+<svg width="1664" height="580" viewBox="0 0 1664 580" font-family="Montserrat, Arial, sans-serif" aria-label="Gantt chart of the fourteen activities over sixteen weeks, with dependencies and six milestones. The critical path A, C, D, E, G, H, L, M, N is shown with filled bars.">
+<g stroke="#1C2848" stroke-width="2">
+<path d="M400 40V575M475 40V575M550 40V575M625 40V575M700 40V575M775 40V575M850 40V575M925 40V575M1000 40V575M1075 40V575M1150 40V575M1225 40V575M1300 40V575M1375 40V575M1450 40V575M1525 40V575M1600 40V575" fill="none"/>
+</g>
+<g font-size="24" fill="#A7B0C4" text-anchor="middle">
+<text x="437" y="28">W1</text><text x="512" y="28">W2</text><text x="587" y="28">W3</text><text x="662" y="28">W4</text><text x="737" y="28">W5</text><text x="812" y="28">W6</text><text x="887" y="28">W7</text><text x="962" y="28">W8</text><text x="1037" y="28">W9</text><text x="1112" y="28">W10</text><text x="1187" y="28">W11</text><text x="1262" y="28">W12</text><text x="1337" y="28">W13</text><text x="1412" y="28">W14</text><text x="1487" y="28">W15</text><text x="1562" y="28">W16</text>
+</g>
+<g font-size="24" fill="#F4EFE6" dominant-baseline="central">
+<text x="0" y="67.5" font-weight="600">A Market research</text>
+<text x="0" y="102.5">B Competitor analysis</text>
+<text x="0" y="137.5" font-weight="600">C Flavor development</text>
+<text x="0" y="172.5" font-weight="600">D Product testing</text>
+<text x="0" y="207.5" font-weight="600">E Packaging design</text>
+<text x="0" y="242.5">F Raw materials</text>
+<text x="0" y="277.5" font-weight="600">G Manufacturing</text>
+<text x="0" y="312.5" font-weight="600">H Quality control</text>
+<text x="0" y="347.5">I Marketing strategy</text>
+<text x="0" y="382.5">J Social media and ads</text>
+<text x="0" y="417.5">K Retail partnerships</text>
+<text x="0" y="452.5" font-weight="600">L Distribution</text>
+<text x="0" y="487.5" font-weight="600">M Product launch</text>
+<text x="0" y="522.5" font-weight="600">N Sales evaluation</text>
+<text x="0" y="557.5" fill="#A7B0C4">Milestones</text>
+</g>
+<g fill="none" stroke="#A7B0C4" stroke-width="2">
+<path d="M550 67.5V126.5"/><path d="M505 102.5H550"/><path d="M775 137.5V161.5"/><path d="M925 172.5V406.5"/><path d="M1045 207.5V266.5"/><path d="M1015 242.5H1045"/><path d="M1225 277.5V301.5"/><path d="M1045 347.5V371.5"/><path d="M1300 312.5V441.5"/><path d="M1075 417.5H1300"/><path d="M1270 382.5H1405V476.5"/><path d="M1435 487.5V511.5"/>
+</g>
+<g fill="#E8323A">
+<rect x="400" y="56.5" width="150" height="22" rx="5"/><rect x="550" y="126.5" width="225" height="22" rx="5"/><rect x="775" y="161.5" width="150" height="22" rx="5"/><rect x="925" y="196.5" width="120" height="22" rx="5"/><rect x="1045" y="266.5" width="180" height="22" rx="5"/><rect x="1225" y="301.5" width="75" height="22" rx="5"/><rect x="1300" y="441.5" width="105" height="22" rx="5"/><rect x="1405" y="476.5" width="30" height="22" rx="5"/><rect x="1435" y="511.5" width="150" height="22" rx="5"/>
+</g>
+<g fill="#0A1430" stroke="#4FA6E0" stroke-width="2">
+<rect x="400" y="91.5" width="105" height="22" rx="5"/><rect x="925" y="231.5" width="90" height="22" rx="5"/><rect x="925" y="336.5" width="120" height="22" rx="5"/><rect x="1045" y="371.5" width="225" height="22" rx="5"/><rect x="925" y="406.5" width="150" height="22" rx="5"/>
+</g>
+<g fill="#F4EFE6">
+<path d="M550 545.5L562 557.5L550 569.5L538 557.5Z"/><path d="M925 545.5L937 557.5L925 569.5L913 557.5Z"/><path d="M1045 545.5L1057 557.5L1045 569.5L1033 557.5Z"/><path d="M1300 545.5L1312 557.5L1300 569.5L1288 557.5Z"/><path d="M1435 545.5L1447 557.5L1435 569.5L1423 557.5Z"/><path d="M1585 545.5L1597 557.5L1585 569.5L1573 557.5Z"/>
+</g>
+<g font-size="24" fill="#F4EFE6" dominant-baseline="central">
+<text x="568" y="557.5">M1</text><text x="943" y="557.5">M2</text><text x="1063" y="557.5">M3</text><text x="1318" y="557.5">M4</text><text x="1453" y="557.5">M5</text><text x="1603" y="557.5">M6</text>
+</g>
+</svg>
+<p class="note" style="margin-top:16px">Filled bar: critical path. Outlined bar: activity with float. Lines: dependencies. Diamonds: milestones M1 to M6.</p>
+<p class="foot">www.newton.university</p>
+<aside>TEREZIE: This is our Gantt chart. Each row is one activity and each column is one week, so the whole project takes sixteen weeks. The filled red bars are the critical path. The blue outlined bars are the five activities with float. The thin lines show the dependencies: where a line goes down from the end of one bar to the start of another, the second activity cannot start before the first one is finished. You can see that after product testing in week seven, four activities start together: packaging design, raw materials, marketing strategy and retail partnerships. The marketing campaign and the retail contracts then run in parallel with manufacturing and quality control, and everything meets at the product launch in week fourteen. The diamonds at the bottom are our six milestones.</aside>
+</section>
+<section id="milestones" class="alt dense" data-transition="fade">
+<svg class="nu" aria-label="NU" width="96" height="48" viewBox="0 0 110 56"><polygon points="0,0 50,0 50,56" fill="#C9D0DE"/><polygon points="0,26 0,56 28,56" fill="#C9D0DE"/><path d="M58 0 H110 V28 A26 26 0 0 1 58 28 Z" fill="#C9D0DE"/></svg>
+<p class="eyebrow">Gantt chart · Milestones</p>
+<h2>Six checkpoints</h2>
+<div class="cards">
+<div class="card"><p class="no">M1 · Day 10</p><h3>Research completed</h3><p class="txt">We know the customer, the competitors and the target markets.</p></div>
+<div class="card"><p class="no">M2 · Day 35</p><h3>Final flavor approved</h3><p class="txt">Taste tests are finished and the flavor is selected.</p></div>
+<div class="card"><p class="no">M3 · Day 43</p><h3>Packaging approved</h3><p class="txt">Bottle, can and label are ready for manufacturing.</p></div>
+<div class="card"><p class="no">M4 · Day 60</p><h3>Product approved for launch</h3><p class="txt">The first batches pass quality control.</p></div>
+<div class="card"><p class="no">M5 · Day 69</p><h3>Product launched</h3><p class="txt">The flavor is in stores and the launch event is done.</p></div>
+<div class="card"><p class="no">M6 · Day 79</p><h3>Project evaluated and closed</h3><p class="txt">Sales and feedback are compared with our goals.</p></div>
+</div>
+<p class="foot">www.newton.university</p>
+<aside>TEREZIE: A milestone is a point in time where an important result is finished. We have six. On day 10 the research is completed. On day 35 the final flavor is approved after the taste tests. On day 43 the packaging is approved, so manufacturing can start. On day 60 the product passes quality control and is approved for launch. On day 69 the product is launched and it is in stores. And on day 79 we evaluate the sales and the feedback against our goals and close the project. The milestones are also our control points: at each one the project manager reports to the sponsor and decides if we can continue as planned. Nikol will now close the presentation.</aside>
+</section>
+<section id="summary" data-transition="fade">
+<svg class="nu" aria-label="NU" width="96" height="48" viewBox="0 0 110 56"><polygon points="0,0 50,0 50,56" fill="#C9D0DE"/><polygon points="0,26 0,56 28,56" fill="#C9D0DE"/><path d="M58 0 H110 V28 A26 26 0 0 1 58 28 Z" fill="#C9D0DE"/></svg>
+<p class="eyebrow">Summary</p>
+<h2>Our project plan in numbers</h2>
+<div class="stats">
+<div class="stat"><p class="big">54</p><p class="label">tasks in 6 areas</p><p class="txt">One WBS with three levels below the project.</p></div>
+<div class="stat"><p class="big">79</p><p class="label">working days</p><p class="txt">A critical path of nine activities and six milestones.</p></div>
+<div class="stat"><p class="big">7</p><p class="label">main risks</p><p class="txt">Two of them high, each with a planned response.</p></div>
+</div>
+<p class="lead" style="margin-top:56px">Thank you. Do you have any questions?</p>
+<p class="foot">www.newton.university</p>
+<aside>NIKOL: To sum up. Our project is the launch of a new Coca-Cola flavor in Europe, with four SMART goals. We divided the work into six areas, eighteen activities and fifty-four tasks. The critical path takes 79 working days and has nine activities, and we control the project with six milestones. We identified seven main risks, two of them high, and each one has a planned response. Thank you for your attention. We are happy to answer your questions.</aside>
+</section>
+</div><div id="count"></div>
+<script>
+const st=document.getElementById('stage'),s=[...st.children],c=document.getElementById('count');let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='scale('+k+') translate(-50%,-50%)';}
+function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((e,j)=>e.classList.toggle('on',j===i));c.textContent=(i+1)+' / '+s.length;history.replaceState(null,'','#'+(i+1));}
+addEventListener('resize',fit);fit();go((parseInt(location.hash.slice(1))||1)-1);
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key))go(i+1);else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key))go(i-1);else if(e.key==='Home')go(0);else if(e.key==='End')go(s.length-1);else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}});
+addEventListener('click',e=>go(i+(e.clientX<innerWidth*0.3?-1:1)));
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null;});
+</script></body></html>
